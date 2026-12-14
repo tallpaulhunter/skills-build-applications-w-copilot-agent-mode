@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "mongoose": "^9.13.4",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "mongodb-memory-server@12.0.0": true
+  }
+}
