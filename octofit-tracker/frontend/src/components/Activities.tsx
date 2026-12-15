@@ -25,6 +25,7 @@ export default function Activities() {
       empty={activities.length === 0}
       emptyText="No activities yet."
     >
+      <p role="status">Activities loaded successfully.</p>
       <ul className="list-group">
         {activities.map((activity, index) => (
           <li className="list-group-item" key={index}>

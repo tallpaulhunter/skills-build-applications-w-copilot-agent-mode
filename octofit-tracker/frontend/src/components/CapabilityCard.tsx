@@ -7,6 +7,7 @@ type Props = {
   error?: string | null;
   empty?: boolean;
   emptyText: string;
+  controls?: ReactNode;
   children?: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function CapabilityCard({
   error = null,
   empty = false,
   emptyText,
+  controls,
   children,
 }: Props) {
   return (
@@ -24,6 +26,7 @@ export function CapabilityCard({
       <div className="card-body">
         <h2 className="h4">{title}</h2>
         <p>{description}</p>
+        {controls}
         {loading && <p role="status">Loading {title.toLowerCase()}...</p>}
         {error && <p role="alert">Unable to load {title.toLowerCase()}: {error}</p>}
         {!loading && !error && empty && <p>{emptyText}</p>}

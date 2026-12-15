@@ -37,17 +37,21 @@ describe('OctoFit presentation contract', () => {
     renderRoute('/activities');
     expect(screen.getByRole('heading', { name: /activities/i })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText(/run/i)).toBeInTheDocument());
+    expect(screen.getByRole('status').textContent).toMatch(/activities loaded successfully/i);
   });
 
   it('renders teams, leaderboard, and workout suggestions with accessible content', async () => {
     const teams = renderRoute('/teams');
     await waitFor(() => expect(screen.getByText(/Octocats/)).toBeInTheDocument());
+    expect(screen.getByRole('status').textContent).toMatch(/teams loaded successfully/i);
     teams.unmount();
     const leaderboard = renderRoute('/leaderboard');
     await waitFor(() => expect(screen.getByText(/90/)).toBeInTheDocument());
+    expect(screen.getByRole('status').textContent).toMatch(/leaderboard loaded successfully/i);
     leaderboard.unmount();
     renderRoute('/workouts');
     await waitFor(() => expect(screen.getByText(/Intervals/)).toBeInTheDocument());
+    expect(screen.getByRole('status').textContent).toMatch(/workout suggestions loaded successfully/i);
   });
 
   it('requests workout suggestions for a specific user', async () => {

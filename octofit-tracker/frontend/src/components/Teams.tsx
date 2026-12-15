@@ -25,6 +25,7 @@ export default function Teams() {
       empty={teams.length === 0}
       emptyText="No teams yet."
     >
+      <p role="status">Teams loaded successfully.</p>
       <ul className="list-group">
         {teams.map((team, index) => (
           <li className="list-group-item" key={index}>

@@ -25,6 +25,7 @@ export default function Leaderboard() {
       empty={entries.length === 0}
       emptyText="No leaderboard rankings yet."
     >
+      <p role="status">Leaderboard loaded successfully.</p>
       <ol className="list-group list-group-numbered">
         {entries.map((entry) => (
           <li className="list-group-item" key={`${entry.rank}-${entry.teamName}`}>
